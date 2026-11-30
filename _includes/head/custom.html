@@ -1,0 +1,145 @@
+<!-- Dark mode: restores the saved choice (or the system preference) before first paint -->
+<script>
+  (function () {
+    var theme = "light";
+    try {
+      var saved = localStorage.getItem("theme");
+      if (saved === "dark" || saved === "light") {
+        theme = saved;
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        theme = "dark";
+      }
+    } catch (e) {}
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+
+<style>
+  /* ---------- Toggle button ---------- */
+  #theme-toggle {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 9999;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid rgba(128, 128, 128, 0.5);
+    border-radius: 50%;
+    background: #ffffff;
+    color: #000000;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+  #theme-toggle:focus-visible { outline: 2px solid #6cb2ff; outline-offset: 2px; }
+  html[data-theme="dark"] #theme-toggle { background: #2a2a2a; color: #ffd866; border-color: #555; }
+
+  /* ---------- Dark theme ---------- */
+  html[data-theme="dark"] { color-scheme: dark; }
+  html[data-theme="dark"] body,
+  html[data-theme="dark"] .initial-content,
+  html[data-theme="dark"] .page__content,
+  html[data-theme="dark"] .page__inner-wrap { background-color: #121212; color: #e6e6e6; }
+
+  html[data-theme="dark"] .masthead,
+  html[data-theme="dark"] .greedy-nav,
+  html[data-theme="dark"] .greedy-nav .hidden-links,
+  html[data-theme="dark"] .page__footer,
+  html[data-theme="dark"] .page__footer-follow { background-color: #1a1a1a; border-color: #333; }
+
+  html[data-theme="dark"] .greedy-nav a,
+  html[data-theme="dark"] .greedy-nav button,
+  html[data-theme="dark"] .site-title,
+  html[data-theme="dark"] .page__footer,
+  html[data-theme="dark"] .page__footer a { color: #e6e6e6; }
+
+  html[data-theme="dark"] .greedy-nav .visible-links a:before { background: #6cb2ff; }
+  html[data-theme="dark"] .greedy-nav button .navicon,
+  html[data-theme="dark"] .greedy-nav button .navicon:before,
+  html[data-theme="dark"] .greedy-nav button .navicon:after { background: #e6e6e6; }
+
+  html[data-theme="dark"] h1,
+  html[data-theme="dark"] h2,
+  html[data-theme="dark"] h3,
+  html[data-theme="dark"] h4,
+  html[data-theme="dark"] h5,
+  html[data-theme="dark"] h6,
+  html[data-theme="dark"] .page__title,
+  html[data-theme="dark"] .archive__item-title,
+  html[data-theme="dark"] .archive__item-title a,
+  html[data-theme="dark"] .author__name,
+  html[data-theme="dark"] .author__bio,
+  html[data-theme="dark"] .page__meta,
+  html[data-theme="dark"] .page__meta a,
+  html[data-theme="dark"] .archive__item-excerpt { color: #f2f2f2; }
+
+  html[data-theme="dark"] a { color: #6cb2ff; }
+  html[data-theme="dark"] a:hover { color: #9ccbff; }
+  html[data-theme="dark"] a:visited { color: #b69bff; }
+
+  html[data-theme="dark"] .sidebar .author__urls,
+  html[data-theme="dark"] .author__urls-wrapper .btn,
+  html[data-theme="dark"] .author__urls li a { background-color: transparent; color: #6cb2ff; }
+  html[data-theme="dark"] .author__urls-wrapper .btn { border-color: #555; }
+  html[data-theme="dark"] .author__urls.social-icons { background: #1a1a1a; border-color: #333; }
+
+  html[data-theme="dark"] hr,
+  html[data-theme="dark"] .page__meta,
+  html[data-theme="dark"] .archive__subtitle,
+  html[data-theme="dark"] table,
+  html[data-theme="dark"] th,
+  html[data-theme="dark"] td { border-color: #333; }
+  html[data-theme="dark"] thead,
+  html[data-theme="dark"] tr:nth-child(even) { background-color: #1a1a1a; }
+
+  html[data-theme="dark"] blockquote { color: #cfcfcf; border-color: #444; }
+  html[data-theme="dark"] code,
+  html[data-theme="dark"] pre,
+  html[data-theme="dark"] .highlight,
+  html[data-theme="dark"] .highlighter-rouge { background-color: #1e1e1e; color: #e6e6e6; border-color: #333; }
+
+  html[data-theme="dark"] input,
+  html[data-theme="dark"] textarea,
+  html[data-theme="dark"] select { background-color: #1e1e1e; color: #e6e6e6; border-color: #444; }
+
+  html[data-theme="dark"] .page__hero,
+  html[data-theme="dark"] .notice,
+  html[data-theme="dark"] .archive__item { color: #e6e6e6; }
+
+  /* Keep photos readable without blinding glare at night */
+  html[data-theme="dark"] img { filter: brightness(0.92); }
+
+  /* Smooth the switch */
+  body, .masthead, .greedy-nav, .page__footer { transition: background-color 0.2s ease, color 0.2s ease; }
+
+  @media print { #theme-toggle { display: none; } }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var root = document.documentElement;
+    var btn = document.createElement("button");
+    btn.id = "theme-toggle";
+    btn.type = "button";
+
+    function render() {
+      var dark = root.getAttribute("data-theme") === "dark";
+      btn.textContent = dark ? "☀️" : "🌙";
+      btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      btn.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
+      btn.setAttribute("aria-pressed", dark ? "true" : "false");
+    }
+
+    btn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      render();
+    });
+
+    render();
+    document.body.appendChild(btn);
+  });
+</script>
