@@ -1,0 +1,14 @@
+{%- assign shown = 0 -%}
+<div class="project-grid">
+{%- for p in site.data.projects -%}
+{%- if include.featured_only and p.featured != true -%}{%- continue -%}{%- endif -%}
+{%- if include.limit and shown >= include.limit -%}{%- break -%}{%- endif -%}
+{%- assign shown = shown | plus: 1 -%}
+<article class="project-card reveal">
+<h3 class="project-card__title">{{ p.title }}</h3>
+<p class="project-card__summary">{{ p.summary }}</p>
+<ul class="chips project-card__tags">{% for t in p.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+{%- if p.link -%}<a class="btn btn--primary project-card__link" href="{{ p.link }}" rel="noopener">View on GitHub &rarr;</a>{%- endif -%}
+</article>
+{%- endfor -%}
+</div>

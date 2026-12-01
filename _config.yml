@@ -15,11 +15,13 @@
 # in the templates via {{ site.myvariable }}.
 title: JPS
 email: jaipratapsingh201@gmail.com
-description: >- # this means to ignore newlines until "baseurl:"
-  Write an awesome description for your new site here. You can edit this
-  line in _config.yml. It will appear in your document head meta (for
-  Google search results) and in your feed.xml site description.
-twitter_username: username
+description: >-
+  Personal site of Jai Pratap Singh, an Electronics and Communication
+  Engineering student at MNNIT Allahabad. Projects, posts and CV on Machine
+  Learning, Web Development, Data Science and Digital Electronics.
+url: "https://jpsxlr8.github.io"
+og_image: "/assets/images/profile.jpg"
+og_image_alt: "Jai Pratap Singh"
 github_username: jpsxlr8
 minimal_mistakes_skin: "contrast"
 search: true
@@ -64,11 +66,8 @@ author:
   bio  : " ECE @ MNNIT Allahabad"
   links:
     - label: "Website"
-      icon: ""
+      icon: "fas fa-fw fa-link"
       url: "https://jpsxlr8.netlify.app"
-    - label: "Twitter"
-      icon: "fab fa-fw fa-twitter-square"
-      url: "https://twitter.com/"
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
       url: "https://github.com/jpsxlr8"
@@ -78,15 +77,12 @@ author:
 
 footer:
   links:
-    - label: "Twitter"
-      icon: "fab fa-fw fa-twitter-square"
-      url: "https://twitter.com/"
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
       url: "https://github.com/jpsxlr8"
     - label: "LinkedIn"
       icon: "fab fa-fw fa-linkedin"
-      url: "https://linkedin.in/jpsxlr8/"
+      url: "https://www.linkedin.com/in/jpsxlr8/"
 
 defaults:
   # _posts

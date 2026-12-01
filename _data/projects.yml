@@ -1,0 +1,15 @@
+# Projects shown on the Home and Projects pages.
+# To add a project, copy one block below and edit it.
+# Fields: title, summary, tags (list), link (GitHub or demo URL), featured (true = also shown on Home)
+
+- title: "Self Driving Car"
+  summary: "A monocular-vision autonomous car prototype driven by a CNN and OpenCV. A Raspberry Pi camera feeds live images, simplified with OpenCV (Canny edges, Hough transform, region masking), to a Keras CNN trained on 2000 images per class (left, right, straight, sharp left, sharp right, stop). The Pi sends commands over serial to an Arduino UNO that drives the motors, and front IR sensors detect the black boundary lines."
+  tags: ["Keras", "OpenCV", "Raspberry Pi", "Arduino"]
+  link: "https://github.com/jpsxlr8/Self-Driving-Car"
+  featured: true
+
+- title: "Exploring the Bitcoin & Cryptocurrency Market"
+  summary: "Estimates the market capitalization of Bitcoin and other cryptocurrencies using a Jupyter notebook."
+  tags: ["Jupyter Notebook", "Data Analysis"]
+  link: "https://github.com/jpsxlr8/Exploring-the-Bitcoin-Cryptocurrency-Market"
+  featured: true
